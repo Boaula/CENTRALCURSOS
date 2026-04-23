@@ -1,0 +1,76 @@
+@{
+    ViewData["Title"] = "Painel de Gerenciamento";
+}
+
+<div class="container mt-4">
+    <div class="jumbotron bg-light p-5 border rounded">
+        <h1 class="display-4">Painel Administrativo</h1>
+        <p class="lead">Selecione a ação que deseja realizar no sistema acadêmico.</p>
+        <hr class="my-4">
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                
+                @* Card Discente *@
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Gestão de Alunos</h5>
+                        <p class="card-text">Cadastre novos Alunos no banco de dados.</p>
+                        <a asp-controller="Discente" asp-action="Create" class="btn btn-success w-100">Cadastrar
+                            Aluno</a>
+                        </div>
+                    </div>
+                </div>
+                
+                @* Card Docente *@
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Gestão de Professores</h5>
+                            <p class="card-text">Cadastre novos Professores no banco de dados.</p>
+                            <a asp-controller="Docente" asp-action="Create" class="btn btn-success w-100">Cadastrar
+                                Professor</a>
+                            </div>
+                        </div>
+                    </div>
+
+                @* Card Estagiário *@
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Cadastrar Estagiário</h5>
+                            <p class="card-text">Cadastre novos Estagiários no banco de dados.</p>
+                            <a class="btn btn-secondary w-100 disabled" role="button" aria-disabled="true">Implementando</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        @* Códigos de baixo serve para todos os paineis *@
+        <div class="container mt-4">
+            @if (TempData["MensagemSucesso"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>Sucesso!</strong> @TempData["MensagemSucesso"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (TempData["MensagemErro"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Erro!</strong> @TempData["MensagemErro"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @section Scripts {
+                <script>
+                        setTimeout(function () {
+                            $('.alert').alert('close');
+                        }, 9000); // 5 segundos
+                </script>
+            }
+

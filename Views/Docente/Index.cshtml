@@ -1,0 +1,71 @@
+@model IEnumerable<Academico.Models.Professor>
+
+@{
+    ViewData["Title"] = "Lista de Docentes";
+}
+
+<div class="container mt-4">
+    <h2 class="text-success">Corpo Docente</h2>
+    <p>Utilize os campos abaixo para filtrar os professores da instituição.</p>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <form asp-controller="Docente" asp-action="Index" method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Filtrar por Nome</label>
+                <input type="text" name="buscaNome" class="form-control" placeholder="Ex: Samuel..." value="@ViewData["FiltroNome"]">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Filtrar por E-mail</label>
+                <input type="text" name="buscaEmail" class="form-control" placeholder="Ex: ifmt.edu.br" value="@ViewData["FiltroEmail"]">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Filtrar por Área</label>
+                <select name="buscaArea" class="form-select">
+                    <option value="">Todas as áreas</option>
+                    @* Verifica qual opção estava selecionada para manter o filtro ativo *@
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Web I")">Web I</option>
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Redes")">Redes</option>
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Banco de Dados")">Banco de Dados</option>
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Programação Orientado Objeto")">Programação Orientado Objeto</option>
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Fundamentos Web")">Fundamentos Web</option>
+                    <option selected="@(ViewData["FiltroArea"]?.ToString() == "Projetos")">Projetos</option>
+                </select>
+            </div>
+            <div class="col-12 mt-3">
+                <button type="submit" class="btn btn-success">Aplicar Filtros</button>
+                <a asp-action="Index" class="btn btn-secondary">Limpar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Área de Atuação</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var prof in Model)
+                {
+                    <tr>
+                        <td>@prof.nome</td>
+                        <td>@prof.email</td>
+                        <td><span class="badge bg-secondary">@prof.area</span></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center">Nenhum professor cadastrado no banco de dados.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

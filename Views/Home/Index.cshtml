@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<div class="text-center">
+    <img src="~/Images/campus.png" alt="Campus IFMT" class="img-fluid mb-4 shadow rounded" 
+     style="min-width: 300px; max-width: 800px; width: 100%;">
+
+    <h1 class="display-4 text-success">Sistema Acadêmico</h1>
+    <p class="lead">Bem-vindo ao portal do <strong>IFMT - Campus Campo Verde</strong>.</p>
+</div>
+
+<hr />
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Sobre a Instituição</h3>
+            <p>O Instituto Federal de Mato Grosso oferece educação pública, gratuita e de qualidade, focada no desenvolvimento regional.</p>
+        </div>
+        <div class="col-md-6">
+            <h3>Cursos Disponíveis</h3>
+            <ul class="list-group">
+                <li class="list-group-item">Tecnologia em Análise e Desenvolvimento de Sistemas (TADS)</li>
+                <li class="list-group-item">Agronomia</li>
+                <li class="list-group-item">Licenciatura em Biologia</li>
+            </ul>
+        </div>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="text-center">
+            <h1 class="display-4">Bem-vindo ao Acadêmico WEB</h1>
+            <p>Sistema de gestão do IFMT Campus Campo Verde.</p>
+            
+            <a asp-controller="Painel" asp-action="Gerenciamento" class="btn btn-primary btn-lg mt-3">Acessar Painel de Gerenciamento</a>
+        </div>
+    }
+</div>

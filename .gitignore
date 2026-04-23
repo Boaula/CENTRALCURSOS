@@ -1,0 +1,41 @@
+## [Visual Studio / .NET Core]
+bin/
+obj/
+out/
+.vscode/
+.vs/
+UserSecretsId
+
+## [Ficheiros de Configuração Local - Segurança]
+# Não enviar a string de conexão real se ela tiver senhas
+appsettings.Development.json
+
+## [Entity Framework / Migrações]
+# Geralmente as migrações são enviadas, mas ficheiros de log ou cache não
+*.log
+
+## [Bases de Dados]
+# Se usares SQLite para testes ou logs locais
+*.db
+*.db-shm
+*.db-wal
+
+## [Sistema Operativo]
+# Ficheiros do Linux (como o teu Mint)
+.DS_Store
+.directory
+Desktop.ini
+
+## [Web / Node]
+# Caso utilizes bibliotecas front-end compiladas
+node_modules/
+wwwroot/lib/
+
+## [Ficheiros de Utilizador do Visual Studio]
+*.user
+*.userosscache
+*.sln.docstates
+
+## [Publicação]
+publish/
+*.pubxml

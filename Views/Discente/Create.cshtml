@@ -1,0 +1,52 @@
+@model Academico.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastrar Aluno";
+}
+
+<h2>Cadastrar Novo Aluno</h2>
+
+<form asp-action="Create">
+    <div class="form-group mb-3">
+        <label>Nome</label>
+        <input asp-for="nome" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <label>Matrícula</label>
+        <input asp-for="matricula" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="cpf">CPF</label>
+        <input asp-for="cpf" id="cpfInput" 
+        class="form-control" placeholder="000.000.000-00" maxlength="14"/>
+        <span asp-validation-for="cpf" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label>Curso</label>
+        <input asp-for="curso" class="form-control" />
+    </div>
+    <div class="form-group mb-3">
+        <label>Data de Nascimento</label>
+        <input asp-for="dataNascimento" type="date" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar no Banco</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@* Validação do campo CPF *@
+@section Scripts {
+    <script>
+        const cpfInput = document.getElementById('cpfInput');
+
+        cpfInput.addEventListener('keypress', () => {
+            let inputLength = cpfInput.value.length;
+
+            // Adiciona os pontos e traço automaticamente
+            if (inputLength === 3 || inputLength === 7) {
+                cpfInput.value += '.';
+            } else if (inputLength === 11) {
+                cpfInput.value += '-';
+            }
+        });
+    </script>
+}
